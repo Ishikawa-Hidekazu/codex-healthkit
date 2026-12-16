@@ -21,6 +21,17 @@ Default mode is the safest mode. It checks local file metadata only and does not
 
 Use this first when you want a report to review or paste into an issue.
 
+## Storage Locations
+
+Check these locally; do not post their values or paths in an issue:
+
+1. Session metadata uses `CODEX_HOME`, or `~/.codex` when unset.
+2. SQLite metadata uses `CODEX_SQLITE_HOME` when set, otherwise the session home.
+3. Check the expected item's Markdown `exists` column or JSON `state.*.exists` before reading `summary.status`. Missing items can be normal on a new installation; `ok` does not locate or restore old sessions.
+4. Successful default JSON output exits `0` for both `ok` and `watch`. Save stdout explicitly to a new filename only when you want a report file. Optional doctor mode has its own behavior.
+
+保存先は手元で確認し、値やパスを公開しないでください。sessionは`CODEX_HOME`（未指定なら`~/.codex`）、SQLiteは`CODEX_SQLITE_HOME`（未指定ならsession側）です。対象の`exists`とサイズ判定を分けて読みます。通常のJSON出力成功は`watch`でも終了0で、既定の出力先はstdoutです。
+
 ## JSON Output
 
 Run:

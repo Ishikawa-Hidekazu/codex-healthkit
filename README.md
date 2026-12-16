@@ -20,6 +20,20 @@ With `uv`, run the published package without installing it permanently:
 uvx --from codex-healthkit==0.4.1 codex-healthkit check
 ```
 
+### Read the first result
+
+On macOS or Linux (not Windows), `ok` means the default database/WAL size thresholds were not exceeded, not that Codex is healthy or that expected sessions exist. In Markdown, check the expected item's `exists` column; in JSON, inspect `state.*.exists` separately from `summary.status`.
+
+| Synthetic case | Result | Next step |
+| --- | --- | --- |
+| Expected directory absent | `exists: false`, `ok` | Check the storage location locally |
+| Present, below size thresholds | `exists: true`, `ok` | Compare with a saved report if needed |
+| Present, WAL at 100 MiB | `exists: true`, `watch` | Review size; do not delete a live WAL |
+
+Successful default JSON output exits `0` even with `watch`. A nonzero exit is a command error, not the size status. Reports print to stdout unless you explicitly redirect them; use a new filename to avoid overwriting a report. See [storage locations](docs/usage.md#storage-locations).
+
+If startup fails, the existing first-run form accepts `unknown` for the version. Do not attach a report, transcript, or private path.
+
 Package retrieval uses PyPI. After startup, the default check needs only Bash
 and standard Unix tools and does not execute `codex` or make a network request.
 
@@ -38,6 +52,7 @@ Did the first check work? Share a public-safe
 [first-run report](https://github.com/Ishikawa-Hidekazu/codex-healthkit/issues/new?template=04-first-run-report.yml)
 with only your OS, `codex-healthkit --version`, run method, and result. Do not
 attach the health report or include private paths or contents.
+
 
 ## 24-Second Terminal Demo
 
