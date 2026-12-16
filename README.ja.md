@@ -20,6 +20,20 @@ Codexが動いていても、local sessionsやSQLite WALは静かに増えるこ
 uvx --from codex-healthkit==0.4.1 codex-healthkit check
 ```
 
+### 初回の結果を読む
+
+macOS / Linux向けです（Windows非対応）。通常の`ok`はDB/WALのサイズ基準を超えなかった意味で、Codex全体の正常性や対象の存在を保証しません。Markdownの対象行の`exists`欄、JSONの`state.*.exists`を`summary.status`と別に確認してください。
+
+| 合成例 | 結果 | 次の確認 |
+| --- | --- | --- |
+| 期待するフォルダがない | `exists: false`、`ok` | 保存先を手元で確認 |
+| 存在し、サイズ基準未満 | `exists: true`、`ok` | 必要なら保存済みJSONと比較 |
+| 存在し、WALが100 MiB | `exists: true`、`watch` | サイズを確認。稼働中WALを削除しない |
+
+通常のJSON出力に成功すれば`watch`でも終了値は`0`です。非0はコマンドのエラーで、サイズ判定とは別です。レポートは既定でstdoutへ出ます。保存するなら新しいファイル名を使って上書きを避けてください。[保存先の確認](docs/usage.md#storage-locations)も参照してください。
+
+起動できない場合も既存の初回報告フォームを使えます。版を取得できなければ`unknown`とし、レポート・会話・個人のパスは添付しないでください。
+
 package取得時はPyPIへ接続します。起動後のdefault checkに必要なのはBashと標準的な
 Unix toolsだけで、`codex`を実行せず、network requestも行いません。
 
@@ -38,6 +52,7 @@ reportのuploadは行いません。
 [first-run report](https://github.com/Ishikawa-Hidekazu/codex-healthkit/issues/new?template=04-first-run-report.yml)
 で知らせることができます。OS、`codex-healthkit --version`、実行方法、結果だけを記載し、
 health report、private path、内容データは添付しないでください。
+
 
 ## 24秒のterminal demo
 

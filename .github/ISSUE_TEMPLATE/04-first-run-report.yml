@@ -31,7 +31,7 @@ body:
     id: healthkit-version
     attributes:
       label: codex-healthkit version
-      description: Copy only the output of `codex-healthkit --version` or `./bin/codex-healthkit --version`.
+      description: For the pinned temporary run, use `uvx --from codex-healthkit==0.4.1 codex-healthkit --version`. Use the version you actually tried. Enter unknown if startup failed; do not paste a transcript or private path.
       placeholder: codex-healthkit 0.4.1
     validations:
       required: true
