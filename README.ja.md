@@ -501,6 +501,16 @@ public issueには、credentials、tokens、cookies、private paths、raw sessio
 - background monitoring
 - npm package distribution
 
+## 作った人
+
+codex-healthkitは、[イシカワヒデカズ](https://ishikawa.co/about/)が作り、手入れを続けています。
+
+### ほかの道具
+
+- [QuotaTempo](https://github.com/Ishikawa-Hidekazu/quota-tempo/blob/main/docs/user-guide.ja.md) - CodexとClaudeの週間利用枠を計画できる、macOSのメニューバーアプリ。
+- [public-source-extractor](https://github.com/Ishikawa-Hidekazu/public-source-extractor/blob/main/README.ja.md) - 公開URLを検証し、確認しやすいMarkdownやJSONに変換するツール。
+- [公開中の道具の一覧](https://ishikawa.co/projects/)
+
 ## ライセンス
 
 MITです。[LICENSE](LICENSE) を参照してください。
